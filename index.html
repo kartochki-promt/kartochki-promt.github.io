@@ -12,7 +12,7 @@ button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;backgrou
 </style></head><body><main>
 <style>.sl{display:flex;gap:12px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 14px;scroll-snap-type:x proximity}.sl figure{margin:0;flex:0 0 124px;scroll-snap-align:center}.sl svg{display:block;width:100%;border-radius:14px;background:var(--card);box-shadow:0 6px 18px rgba(80,50,25,.13)}.sl figcaption{font-size:14px;line-height:1.3;margin-top:9px}</style>
 <h1>Промт для карточек Озона</h1>
-<p>Из обычных фото товара — пять слайдов с инфографикой. Впишите свой товар, скопируйте и отправьте.</p>
+<p>Он сам определит нишу, подберёт слайды под вопросы ваших покупателей и нарисует инфографику по фото товара.</p>
 <div class="sl" tabindex="0" aria-label="Пять слайдов карточки"></div>
 
 <h2>Впишите свой товар</h2>
@@ -21,10 +21,20 @@ button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;backgrou
 <label for="b">Кто и зачем берёт</label><textarea id="b" rows="2" placeholder="Например: берут в дорогу и в подарок"></textarea>
 <label for="c">Размеры, комплект, выгоды</label><textarea id="c" rows="3" placeholder="Например: 450 мл, высота 18 см, в коробке кружка и щётка, не протекает"></textarea>
 <label for="g">Кому или к чему подходит, а к чему нет</label><textarea id="g" rows="2" placeholder="Например: входит в подстаканник машины, нельзя в микроволновку"></textarea>
+<label for="h">Что обязательно показать на инфографике</label><textarea id="h" rows="2" placeholder="Например: держит тепло 6 часов, крышка не протекает"></textarea>
+
+<h2>Сколько слайдов</h2>
+<div class="md" data-g="n"><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="5" aria-pressed="true">5</button><button type="button" data-v="7" aria-pressed="false">7</button></div>
+<p>Два слайда хватит, чтобы быстро обновить карточку и не потратить лимит картинок.</p>
+
+<h2>Примеры и конкуренты</h2>
+<p>Отметьте, что приложите к промту вместе с фото товара. Подойдут обычные скриншоты.</p>
+<div class="ch tg"><button type="button" data-t="s" aria-pressed="false">Карточки, стиль которых нравится</button><button type="button" data-t="k" aria-pressed="false">Карточки конкурентов</button></div>
+<p id="at" class="note" hidden></p>
 
 <h2>Цвета и атмосфера</h2>
-<style>.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.ch button,.md button{width:auto;min-height:44px;padding:9px 16px;font-size:15.5px;border-radius:22px;background:var(--card);color:var(--ink);border:2px solid var(--ln)}.md{display:flex;gap:8px;margin:0 0 14px}.md button{flex:1}.md [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}</style>
-<p>Можно не заполнять, тогда ИИ подберёт сам. Нажмите на готовый вариант или впишите свой.</p>
+<style>.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.ch button,.md button{width:auto;min-height:44px;padding:9px 16px;font-size:15.5px;border-radius:22px;background:var(--card);color:var(--ink);border:2px solid var(--ln)}.md{display:flex;gap:8px;margin:0 0 14px}.md button{flex:1}.tg button{width:100%;text-align:left}.tg [aria-pressed=true]:before{content:"✓ "}.md [aria-pressed=true],.tg [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}</style>
+<p>Можно не заполнять, тогда ИИ подберёт под нишу. Нажмите на готовый вариант или впишите свой.</p>
 <label for="d">Цвета</label><textarea id="d" rows="1" placeholder="Например: синий и белый"></textarea>
 <div class="ch" data-f="d"><button type="button">тёмно-синий и оранжевый</button><button type="button">бежевый и терракотовый</button><button type="button">белый и мятный</button><button type="button">чёрный и золотой</button></div>
 <label for="e">Атмосфера</label><textarea id="e" rows="1" placeholder="Например: лес, туман, утро"></textarea>
@@ -33,12 +43,12 @@ button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;backgrou
 
 <h2>Готовый промт</h2>
 <style>pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:20px;padding:20px 18px;margin:0 0 14px;font:600 15.5px/1.55 Manrope,sans-serif;box-shadow:0 6px 22px rgba(80,50,25,.1)}pre b{color:var(--ac);font-weight:800}.bar{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,var(--bg) 22%)}</style>
-<div class="md"><button type="button" data-m="g" aria-pressed="true">Для ChatGPT</button><button type="button" data-m="c" aria-pressed="false">Для Claude</button></div>
+<div class="md" data-g="m"><button type="button" data-v="g" aria-pressed="true">Для ChatGPT</button><button type="button" data-v="c" aria-pressed="false">Для Claude</button></div>
 <pre id="p"></pre><div class="bar"><button id="go" type="button">Скопировать промт</button></div>
 
 <h2>Как запустить</h2>
 <style>ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding:0 0 18px 54px}li:before{content:counter(n);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;text-align:center;line-height:38px}.note{background:var(--card);border-radius:18px;padding:16px 18px;margin:8px 0 0}</style>
-<ol><li>Откройте новый чат в ChatGPT и прикрепите фото товара на простом фоне.</li><li>Вставьте промт и отправьте. Сначала придут надписи для всех слайдов. Проверьте их и напишите «дальше».</li><li>Придёт первый слайд. Сверьте его с товаром. Всё хорошо — снова «дальше», и так до последнего.</li></ol>
+<ol><li>Откройте новый чат в ChatGPT и прикрепите фото товара на простом фоне. После них добавьте примеры стиля и конкурентов, если отметили.</li><li>Вставьте промт и отправьте. Сначала придёт план под вашу нишу и надписи. Поправьте, что не так, ответьте на вопросы и напишите «дальше».</li><li>Придёт первый слайд. Сверьте его с товаром. Всё хорошо — снова «дальше», и так до последнего.</li></ol>
 <p class="note"><b>Есть Claude с доступом к браузеру?</b> Нажмите «Для Claude», прикрепите фото и отправьте промт ему. Он сам зайдёт в ваш ChatGPT, проверит каждый слайд и попросит переделать неудачные.</p>
 <p class="note"><b>В бесплатном ChatGPT</b> число картинок в день ограничено. Если лимит кончился, продолжите позже в том же чате словом «дальше».</p>
 
@@ -48,7 +58,7 @@ button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;backgrou
 <div class="fx"><button type="button">Одна правка, всё остальное точь-в-точь: вместо «[было]» напиши «[стало]».</button><button type="button">Товар не похож на фото: [что не так]. Перерисуй его точно по фото, остальное не меняй.</button><button type="button">Повтори этот слайд один в один, но товар [цвет], как на новом фото.</button><button type="button">Новый товар на новом фото. Сделай такой же главный слайд: тот же макет, шрифт и плашки. Надписи: [заголовок и 3 подписи].</button></div>
 
 <h2>Проверьте перед загрузкой</h2>
-<p>ИИ иногда меняет сам товар: дорисует деталь или уберёт нужную. Положите карточку рядом с настоящим фото и сверьте форму, цвет, размеры, комплект и каждую букву в надписях.</p>
+<p>ИИ иногда меняет сам товар: дорисует деталь или уберёт нужную. Положите карточку рядом с настоящим фото и сверьте форму, цвет, размеры, комплект и каждую букву в надписях. Посмотрите, не появились ли чужие логотипы.</p>
 </main>
 <script>{
 const $=i=>document.getElementById(i);
@@ -60,13 +70,59 @@ const S=[['Главный',r(10,12,78,11,I)+r(10,28,50,9,A)+r(10,62,30,10,G,5)+r
 ['Размеры',r(10,12,54,11,I)+mug(48,56,1.1)+`<path d="M30 48v74M24 48h12M24 122h12M48 138h46M48 132v12M94 132v12" stroke="${A}" stroke-width="3.5" stroke-linecap="round"/>`+r(6,78,16,9,A)+r(60,148,22,8,A)],
 ['Комплект',r(10,12,74,11,I)+r(10,42,49,70,G,8)+r(65,42,49,70,G,8)+mug(24,58,.6)+r(86,54,7,44,I,3)+r(81,54,17,17,A,5)+r(16,124,37,8,B)+r(71,124,37,8,B)]];
 document.querySelector('.sl').innerHTML=S.map(([n,s])=>`<figure><svg viewBox="0 0 124 165" aria-hidden="true">${s}</svg><figcaption>${n}</figcaption></figure>`).join('');
-const P="Сделай карточку товара для Озона по моему фото: 5 слайдов, каждый отдельной картинкой.\n\nТовар: {a}\nПокупатель: {b}\nФакты: {c}\nПодходит и не подходит: {g}\nЦвета: {d}\nАтмосфера: {e}\n\nСейчас картинку не делай. Сначала пришли текстом точные надписи для каждого слайда, я их проверю. Когда напишу «дальше», сгенерируй изображение: только слайд 1. Потом на каждое «дальше» по одному следующему слайду.\n1. Главный: товар крупно, в заголовке название товара, 3 короткие выгоды\n2. Товар в деле: живая ситуация из жизни покупателя, одна главная выгода\n3. Подойдёт ли мне: товар сверху, под ним таблица. Зелёная галочка — кому или к чему подходит, красный крестик — к чему нет. Если это не указано, вместо таблицы покажи крупно одну деталь или материал\n4. Размеры: товар на чистом фоне, линии с цифрами. Если размеров в фактах нет, пропусти слайд и скажи об этом\n5. Комплект: всё, что получит покупатель, с подписями\n\nКартинка:\n— одна картинка = один слайд. Без коллажей, сеток и нескольких слайдов в одной картинке\n— рисуй генератором изображений, не кодом\n— вертикально 3:4, реалистичное фото, естественный свет\n— товар точно как на фото: форма, цвет, швы, детали, количество. Ничего не добавляй и не убирай\n— товар — главный в кадре, фон спокойнее и слегка размыт, ничего лишнего\n— цвета и атмосфера касаются фона, плашек и света. Цвет самого товара не меняй\n— заголовок жирным шрифтом на яркой плашке, подписи на плашках с простыми иконками, текст ровный, без наклона\n— все слайды в одном стиле: тот же шрифт, плашки, цвета\n\nТекст:\n— один заголовок до 5 слов и не больше 3 подписей\n— надписи бери буква в букву из проверенного списка, другого текста на картинке нет\n— крупно, на русском, читается с телефона и не закрывает товар\n— пиши только факты из списка выше, ничего не придумывай\n— названия слайдов выше — подсказки для тебя. Не пиши на картинке «Главный», «Выгода», «Товар в деле»\n— без логотипов, цен и слов «лучший», «№1»{f}\n\nПосле каждой картинки напиши одной строкой, что мне сверить с настоящим товаром.",C="Зайди в мой ChatGPT в браузере, открой новый чат, прикрепи мои фото товара и отправь задание, которое ниже.\n\nСначала он пришлёт надписи. Сверь их с моими фактами: лишнее и выдуманное попроси убрать, потом напиши ему «дальше».\n\nПосле каждого слайда сравни его с моим фото: форма, цвет, детали, количество, буквы в надписях. Есть ошибка — напиши ChatGPT, что именно исправить, до 3 попыток на слайд. Всё верно — напиши ему «дальше».\n\nВ конце пришли мне все слайды и список, что проверить вручную.\n\nЗадание для ChatGPT:\n\n";
-const V={a:'что это, материал, цвет',b:'кто и зачем берёт',c:'размеры, комплект, 2–4 выгоды'},D={d:'подбери сам под товар, 2–3 цвета, чтобы товар выделялся',e:'подбери сам под товар и покупателя',g:'не указано'};let M='g';
-function draw(){const p=$('p');p.textContent='';((M=='c'?C:'')+P).split(/(\{[a-g]\})/).forEach(s=>{const k=/^\{([a-g])\}$/.exec(s)?.[1];if(!k)return p.append(s);const v=$(k).value.trim();if(k=='f'){if(v)p.append('\n\nМои пожелания: ',Object.assign(document.createElement('b'),{textContent:v}));return}const b=document.createElement('b');b.textContent=v||D[k]||'['+V[k]+']';p.append(b)})}
-document.querySelectorAll('.ch button').forEach(x=>x.addEventListener('click',()=>{const i=$(x.parentNode.dataset.f);i.value=i.value==x.textContent?'':x.textContent;i.dispatchEvent(new Event('input'))}));
+const st={m:'g',n:'5',s:false,k:false},W={2:'2 слайда',5:'5 слайдов',7:'7 слайдов'};
+function T(){const v=k=>$(k).value.trim(),F=(k,d)=>'\x01'+(v(k)||d)+'\x02',o=['мой товар'];if(st.s)o.push('примеры стиля');if(st.k)o.push('карточки конкурентов');
+return ((st.m=='c'?`Зайди в мой ChatGPT в браузере, открой новый чат, прикрепи мои картинки в том же порядке и отправь задание, которое ниже.
+
+Сначала он пришлёт план и надписи. Сверь их с моими фактами: выдуманное попроси убрать. Вопросы, на которые нет ответа в фактах, задай мне. Потом напиши ему «дальше».
+
+После каждого слайда сравни его с моим фото: форма, цвет, детали, количество, буквы в надписях, чужие логотипы. Есть ошибка — напиши, что именно исправить, до 3 попыток на слайд. Всё верно — напиши «дальше».
+
+В конце пришли мне все слайды и список, что проверить вручную.
+
+Задание для ChatGPT:
+
+`:'')+`Ты делаешь карточки товаров для Озона. Нужно \x01${W[st.n]}\x02 с инфографикой по моим фото, каждый отдельной картинкой.
+
+Товар: ${F('a','[что это, материал, цвет]')}
+Покупатель: ${F('b','[кто и зачем берёт]')}
+Факты: ${F('c','[размеры, комплект, 2–4 выгоды]')}
+Подходит и не подходит: ${F('g','не указано')}
+Обязательно показать: ${F('h','выбери сам под нишу, но только из фактов')}
+Цвета: ${F('d',st.s?'как в примерах стиля':'подбери под нишу, чтобы товар выделялся')}
+Атмосфера: ${F('e',st.s?'как в примерах стиля':'подбери под нишу и покупателя')}${v('f')?'\nМои пожелания: \x01'+v('f')+'\x02':''}
+${o[1]?'\nПорядок картинок: сначала '+o.join(', потом ')+'.\n':''}${st.s?'Из примеров стиля возьми цвета, фон, шрифт, форму плашек и расположение. Товар, тексты, логотипы и людей с них не переноси.\n':''}${st.k?'По карточкам конкурентов скажи, что обещают все и о чём молчат. Сделай мою понятнее и заметнее рядом с ними. Их оформление не копируй, их свойства моему товару не приписывай.\n':''}
+Шаг 1. Картинок пока не делай. Пришли коротко текстом:
+— ниша и 3 вопроса, на которые покупатель хочет ответ до заказа. Например, авто: подойдёт ли на мою машину, как ставится. Одежда: посадка, ткань, размер. Дом: габариты, уход. Детям: возраст, материал. Косметика: объём, как применять. Техника: мощность, разъёмы, комплект
+— план слайдов. Первый всегда главный: товар крупно, название и 3 выгоды. Каждый следующий отвечает на один вопрос покупателя, самый важный раньше. Выбирай под нишу: «подойдёт ли мне» с зелёной галочкой и красным крестиком, какой выбрать, размеры, материал крупно, как пользоваться, товар в деле, комплект
+— стиль под нишу: 2–3 цвета, фон, свет
+— точные надписи для каждого слайда
+— до 3 вопросов мне, если фактов не хватает. Сам ничего не придумывай
+
+Шаг 2. Когда напишу «дальше», сгенерируй изображение: только слайд 1. Потом на каждое «дальше» по одному следующему.
+
+Картинка:
+— одна картинка = один слайд, без коллажей и сеток. Рисуй генератором изображений, не кодом
+— вертикально 3:4, реалистичное фото
+— товар точно как на фото: форма, цвет, швы, детали, количество. Цвет товара не меняй
+— товар главный в кадре, фон спокойнее, ничего лишнего
+— заголовок жирным шрифтом на плашке, подписи с простыми иконками, текст ровный, без наклона
+— все слайды в одном стиле
+
+Текст:
+— один заголовок до 5 слов и не больше 3 подписей
+— надписи буква в букву из проверенного плана, другого текста на картинке нет
+— крупно, на русском, читается с телефона и не закрывает товар
+— без служебных слов вроде «Главный» или «Выгода», без логотипов, цен и слов «лучший», «№1»
+
+После каждой картинки напиши одной строкой, что мне сверить с настоящим товаром.`).replace(/\n{3,}/g,'\n\n')}
+function draw(){const p=$('p');p.textContent='';T().split(/(\x01[^\x02]*\x02)/).forEach(s=>p.append(s[0]=='\x01'?Object.assign(document.createElement('b'),{textContent:s.slice(1,-1)}):s));
+const a=$('at');a.hidden=!(st.s||st.k);a.textContent='Прикрепляйте в таком порядке: фото товара'+(st.s?', 1–3 примера стиля':'')+(st.k?', 2–4 карточки конкурентов':'')+'.'}
+document.querySelectorAll('.tg button').forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.t;st[t]=!st[t];x.setAttribute('aria-pressed',st[t]);draw()}));
+document.querySelectorAll('[data-f] button').forEach(x=>x.addEventListener('click',()=>{const i=$(x.parentNode.dataset.f);i.value=i.value==x.textContent?'':x.textContent;i.dispatchEvent(new Event('input'))}));
 document.querySelectorAll('.fx button').forEach(x=>{const t=x.textContent;x.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);x.textContent='Скопировано ✓'}catch(e){getSelection().selectAllChildren(x);return}setTimeout(()=>x.textContent=t,1500)})});
-document.querySelectorAll('.md button').forEach(x=>x.addEventListener('click',()=>{M=x.dataset.m;document.querySelectorAll('.md button').forEach(y=>y.setAttribute('aria-pressed',y==x));draw()}));
-for(const k of 'abcdefg'){try{$(k).value=localStorage.getItem('pk_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{draw();try{localStorage.setItem('pk_'+k,$(k).value)}catch(e){}})}
+document.querySelectorAll('.md button').forEach(x=>x.addEventListener('click',()=>{st[x.parentNode.dataset.g]=x.dataset.v;x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y==x));draw()}));
+for(const k of 'abcdefgh'){try{$(k).value=localStorage.getItem('pk_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{draw();try{localStorage.setItem('pk_'+k,$(k).value)}catch(e){}})}
 draw();
 let tm;$('go').addEventListener('click',async()=>{const t=$('p').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();x.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){}x.remove()}
 if(!ok){const s=getSelection(),g=document.createRange();g.selectNodeContents($('p'));s.removeAllRanges();s.addRange(g)}
