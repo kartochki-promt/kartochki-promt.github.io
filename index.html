@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>Промт для карточек Озона</title>
-<meta name="description" content="Впишите товар и скопируйте готовый промт для карточек.">
+<meta name="description" content="Промт, с которым Claude и ChatGPT делают карточки для Озона.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -10,72 +10,18 @@ main{max-width:720px;margin:auto;padding:36px 20px 48px}h1,h2{font-family:'Playf
 button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;background:var(--ac);color:#fff;min-height:58px;padding:14px 22px;width:100%;cursor:pointer}button:active{transform:scale(.985)}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
-<style>.sl{display:flex;gap:12px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 14px;scroll-snap-type:x proximity}.sl figure{margin:0;flex:0 0 124px;scroll-snap-align:center}.sl svg{display:block;width:100%;border-radius:14px;background:var(--card);box-shadow:0 6px 18px rgba(80,50,25,.13)}.sl figcaption{font-size:14px;line-height:1.3;margin-top:9px}</style>
+<style>main{padding-top:28px}h2{margin:30px 0 14px;font-size:26px}ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding:4px 0 12px 48px}li:before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;text-align:center;line-height:34px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;background:var(--card);border-radius:18px;padding:16px 18px;margin:14px 0 0;font:600 15px/1.5 Manrope,sans-serif}</style>
 <h1>Промт для карточек Озона</h1>
-<p>Скопируйте промт и отправьте в Claude. Он спросит про ваш товар, изучит конкурентов, предложит стиль и вместе с ChatGPT сделает яркие карточки.</p>
-<div class="sl" tabindex="0" aria-label="Пять слайдов карточки"></div>
-
-<details><summary>Рассказать о товаре заранее</summary><p>Необязательно: Claude сам всё спросит в чате. Но если заполнить сейчас, вопросов будет меньше.</p>
-<style>label{display:block;font-weight:800;margin:18px 0 7px}textarea{display:block;width:100%;font:600 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:13px 15px;resize:vertical}textarea::placeholder{color:#8B7462;opacity:1}textarea:focus{border-color:var(--ac);outline:0}</style>
-<label for="a">Что это</label><textarea id="a" rows="2" placeholder="Например: термокружка, сталь, чёрная матовая"></textarea>
-<label for="b">Кто и зачем берёт</label><textarea id="b" rows="2" placeholder="Например: берут в дорогу и в подарок"></textarea>
-<label for="c">Размеры, комплект, выгоды</label><textarea id="c" rows="3" placeholder="Например: 450 мл, высота 18 см, в коробке кружка и щётка, не протекает"></textarea>
-<label for="g">Кому или к чему подходит, а к чему нет</label><textarea id="g" rows="2" placeholder="Например: входит в подстаканник машины, нельзя в микроволновку"></textarea>
-<label for="h">Что обязательно показать на инфографике</label><textarea id="h" rows="2" placeholder="Например: держит тепло 6 часов, крышка не протекает"></textarea>
-
-<h2>Сколько слайдов</h2>
-<div class="md" data-g="n"><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="7" aria-pressed="false">7</button></div>
-<p>Сначала Claude покажет главный слайд, чтобы утвердить стиль. Из скольких вариантов хотите выбирать?</p>
-<div class="md" data-g="g"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div>
-<p>Двух слайдов в карточке хватит, чтобы быстро обновить карточку и не потратить лимит картинок.</p>
-
-<h2>Примеры и конкуренты</h2>
-<p>Claude сам посмотрит конкурентов в поиске Озона и прочитает плохие отзывы. Если хотите добавить своих или показать стиль, отметьте и приложите скриншоты.</p>
-<div class="ch tg"><button type="button" data-t="s" aria-pressed="false">Карточки, стиль которых нравится</button><button type="button" data-t="k" aria-pressed="false">Карточки конкурентов</button></div>
-<p id="at" class="note" hidden></p>
-
-<h2>Цвета и атмосфера</h2>
-<style>.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.ch button,.md button{width:auto;min-height:44px;padding:9px 16px;font-size:15.5px;border-radius:22px;background:var(--card);color:var(--ink);border:2px solid var(--ln)}.md{display:flex;gap:8px;margin:0 0 14px}.md button{flex:1}.tg button{width:100%;text-align:left}.tg [aria-pressed=true]:before{content:"✓ "}.md [aria-pressed=true],.tg [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}</style>
-<p>Можно не заполнять, тогда ИИ подберёт под нишу. Нажмите на готовый вариант или впишите свой.</p>
-<label for="d">Цвета</label><textarea id="d" rows="1" placeholder="Например: синий и белый"></textarea>
-<div class="ch" data-f="d"><button type="button">тёмно-синий и оранжевый</button><button type="button">бежевый и терракотовый</button><button type="button">белый и мятный</button><button type="button">чёрный и золотой</button></div>
-<label for="e">Атмосфера</label><textarea id="e" rows="1" placeholder="Например: лес, туман, утро"></textarea>
-<div class="ch" data-f="e"><button type="button">зима, снег, холодный свет</button><button type="button">Новый год, гирлянды, тёплый свет</button><button type="button">домашний уют, мягкий свет</button><button type="button">чистая студия, светлый фон</button><button type="button">природа, солнечный день</button></div>
-<label for="f">Ещё пожелания</label><textarea id="f" rows="2" placeholder="Например: без людей, показать крупно ткань"></textarea>
-
-</details>
-
-<h2>Готовый промт</h2>
-<style>details{background:var(--card);border-radius:20px;padding:4px 18px;margin:26px 0 0}details[open]{background:none;padding:0}summary{font-weight:800;padding:14px 0;cursor:pointer}pre{max-height:420px;overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:20px;padding:20px 18px;margin:0 0 14px;font:600 15.5px/1.55 Manrope,sans-serif;box-shadow:0 6px 22px rgba(80,50,25,.1)}pre b{color:var(--ac);font-weight:800}.bar{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,var(--bg) 22%)}</style>
-<div class="md" data-g="m"><button type="button" data-v="c" aria-pressed="true">Claude + ChatGPT</button><button type="button" data-v="g" aria-pressed="false">Только ChatGPT</button></div>
-<pre id="p"></pre><div class="bar"><button id="go" type="button">Скопировать промт</button></div>
-
 <h2>Как запустить</h2>
-<style>ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding:0 0 18px 54px}li:before{content:counter(n);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;text-align:center;line-height:38px}.note{background:var(--card);border-radius:18px;padding:16px 18px;margin:8px 0 0}</style>
-<ol data-o="c"><li>Откройте Claude, который умеет работать в браузере, и войдите в свой ChatGPT в том же браузере.</li><li>Отправьте промт. Claude попросит ссылку на товар или фото и пару слов о нём.</li><li>Он изучит конкурентов и предложит концепцию: цвета, шрифт, сцену. Согласитесь или поправьте.</li><li>Выберите стиль из тестовых слайдов. Остальные Claude сделает в нём же и пришлёт готовыми.</li></ol>
-<ol data-o="g" hidden><li>Отправьте промт в новый чат ChatGPT. Он попросит фото товара и скриншоты конкурентов.</li><li>Согласитесь с концепцией или поправьте её.</li><li>Выберите стиль из тестовых слайдов и на каждое «дальше» получайте следующий. Сверяйте их с товаром сами.</li></ol>
-<p class="note"><b>В бесплатном ChatGPT</b> число картинок в день ограничено. Если лимит кончился, продолжите позже в том же чате словом «дальше».</p>
-
-<h2>Если нужно исправить</h2>
-<style>.fx{display:grid;gap:10px}.fx button{font:600 16px/1.45 Manrope,sans-serif;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--ln);padding:14px 16px}</style>
-<p>Нажмите на фразу, она скопируется. Слова в [скобках] замените своими.</p>
-<div class="fx"><button type="button">Одна правка, всё остальное точь-в-точь: вместо «[было]» напиши «[стало]».</button><button type="button">Товар не похож на фото: [что не так]. Перерисуй его точно по фото, остальное не меняй.</button><button type="button">Повтори этот слайд один в один, но товар [цвет], как на новом фото.</button><button type="button">Новый товар на новом фото. Сделай такой же главный слайд: тот же макет, шрифт и плашки. Надписи: [заголовок и 3 подписи].</button></div>
-
-<h2>Проверьте перед загрузкой</h2>
-<p>ИИ иногда меняет сам товар: дорисует деталь или уберёт нужную. Положите карточку рядом с настоящим фото и сверьте форму, цвет, размеры, комплект и каждую букву в надписях. Посмотрите, не появились ли чужие логотипы.</p>
+<ol><li>Откройте Claude с доступом к браузеру и войдите там в свой ChatGPT.</li><li>Отправьте промт и ответьте на вопросы о товаре.</li><li>Выберите стиль, и Claude пришлёт готовые карточки.</li></ol>
+<h2>Готовый промт</h2>
+<button id="go" type="button">Скопировать промт</button>
+<pre id="p" tabindex="0"></pre>
 </main>
 <script>{
 const $=i=>document.getElementById(i);
-const r=(x,y,w,h,f,q=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,A='#B9502F',I='#35241B',G='#E9DDC6',B='#CDB48F';
-const mug=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M38 14h10a9 9 0 0 1 0 26H38" fill="none" stroke="${B}" stroke-width="6"/>${r(0,0,42,58,I,8)}${r(-3,-6,48,10,A,5)}</g>`;
-const S=[['Главный',r(10,12,78,11,I)+r(10,28,50,9,A)+r(10,62,30,10,G,5)+r(10,79,30,10,G,5)+r(10,96,30,10,G,5)+mug(56,66,1)],
-['Выгода в жизни',r(0,0,124,165,G,0)+r(10,12,66,11,I)+`<circle cx="94" cy="50" r="16" fill="#fff"/>`+r(0,124,124,41,B,0)+mug(38,66,1.05)],
-['Подойдёт ли мне',r(10,12,86,11,I)+r(10,40,49,82,G,8)+r(65,40,49,82,G,8)+`<path d="M24 70l20 20m0-20l-20 20" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M78 81l8 9 16-20" fill="none" stroke="#3E7D55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+r(10,134,49,8,B)+r(65,134,49,8,B)],
-['Размеры',r(10,12,54,11,I)+mug(48,56,1.1)+`<path d="M30 48v74M24 48h12M24 122h12M48 138h46M48 132v12M94 132v12" stroke="${A}" stroke-width="3.5" stroke-linecap="round"/>`+r(6,78,16,9,A)+r(60,148,22,8,A)],
-['Комплект',r(10,12,74,11,I)+r(10,42,49,70,G,8)+r(65,42,49,70,G,8)+mug(24,58,.6)+r(86,54,7,44,I,3)+r(81,54,17,17,A,5)+r(16,124,37,8,B)+r(71,124,37,8,B)]];
-document.querySelector('.sl').innerHTML=S.map(([n,s])=>`<figure><svg viewBox="0 0 124 165" aria-hidden="true">${s}</svg><figcaption>${n}</figcaption></figure>`).join('');
 const st={m:'c',g:'',n:'',s:false,k:false},W={2:'2 слайда',5:'5 слайдов',7:'7 слайдов'},Y={1:'1 вариант',2:'2 варианта',3:'3 варианта'};
-function T(){const v=k=>$(k).value.trim(),c=st.m=='c',b=x=>'\x01'+x+'\x02';
+function T(){const v=()=>'',c=st.m=='c',b=x=>'\x01'+x+'\x02';
 const I=[['a','Товар'],['b','Покупатель'],['c','Факты'],['g','Подходит и не подходит'],['h','Обязательно показать'],['d','Цвета'],['e','Атмосфера'],['f','Пожелания']].filter(x=>v(x[0])).map(x=>x[1]+': '+b(v(x[0])));
 if(st.g)I.push('Тестовых главных слайдов: '+b(st.g));if(st.n)I.push('Всего слайдов: '+b(st.n));if(st.s)I.push('Приложу карточки, стиль которых нравится');if(st.k)I.push('Приложу карточки конкурентов');
 return `Ты сильный маркетолог и дизайнер карточек для Озона. ${c?'Картинки рисует ChatGPT в моём браузере, а ты придумываешь концепцию, ставишь ему задачи и отбираешь лучшее.':'Придумай концепцию и нарисуй карточки генератором изображений, не кодом.'}
@@ -148,14 +94,7 @@ ${c?'Словам ChatGPT «готово» не верь, смотри сам.':
 Один слайд — одна мысль, такой же яркий заголовок в две строки и 2–3 плашки. Выбирай под товар: размеры с линиями и предметом для масштаба, как открывается или работает, удобство в руках, материал под лупой, «подойдёт ли мне» с галочками и крестиком, что в комплекте.
 
 ${c?'ШАГ 7. ГОТОВО\nСкачай слайды в полном размере и пришли файлами по порядку. Под ними напиши, что сверить с настоящим товаром. Напомни: через неделю после замены сравнить CTR до и после.':'В конце напиши, что сверить с настоящим товаром, и напомни через неделю сравнить CTR до и после замены.'}`.replace(/\n{3,}/g,'\n\n')}
-function draw(){const p=$('p');p.textContent='';T().split(/(\x01[^\x02]*\x02)/).forEach(s=>p.append(s[0]=='\x01'?Object.assign(document.createElement('b'),{textContent:s.slice(1,-1)}):s));
-document.querySelectorAll('[data-o]').forEach(x=>x.hidden=x.dataset.o!=st.m);const a=$('at');a.hidden=!(st.s||st.k);a.textContent='Прикрепляйте в таком порядке: фото товара'+(st.s?', 1–3 примера стиля':'')+(st.k?', 2–4 карточки конкурентов':'')+'.'}
-document.querySelectorAll('.tg button').forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.t;st[t]=!st[t];x.setAttribute('aria-pressed',st[t]);draw()}));
-document.querySelectorAll('[data-f] button').forEach(x=>x.addEventListener('click',()=>{const i=$(x.parentNode.dataset.f);i.value=i.value==x.textContent?'':x.textContent;i.dispatchEvent(new Event('input'))}));
-document.querySelectorAll('.fx button').forEach(x=>{const t=x.textContent;x.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);x.textContent='Скопировано ✓'}catch(e){getSelection().selectAllChildren(x);return}setTimeout(()=>x.textContent=t,1500)})});
-document.querySelectorAll('.md button').forEach(x=>x.addEventListener('click',()=>{st[x.parentNode.dataset.g]=x.dataset.v;x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y==x));draw()}));
-for(const k of 'abcdefgh'){try{$(k).value=localStorage.getItem('pk_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{draw();try{localStorage.setItem('pk_'+k,$(k).value)}catch(e){}})}
-draw();
+$('p').textContent=T();
 let tm;$('go').addEventListener('click',async()=>{const t=$('p').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();x.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){}x.remove()}
 if(!ok){const s=getSelection(),g=document.createRange();g.selectNodeContents($('p'));s.removeAllRanges();s.addRange(g)}
 const e=0;$('go').textContent=ok?(e?'Скопировано. Замените текст в [скобках]':'Скопировано ✓'):'Текст выделен, нажмите «Копировать»';clearTimeout(tm);tm=setTimeout(()=>$('go').textContent='Скопировать промт',3500)});
