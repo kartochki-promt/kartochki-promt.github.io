@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Промт для карточек Озона</title>
+<meta name="description" content="Впишите товар и скопируйте готовый промт для карточек.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F3EBDB;--ink:#35241B;--ac:#B9502F;--card:#FFFCF5;--ln:#E0D2B8;--mut:#775F4E}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:36px 20px 48px}h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(36px,10vw,52px)}h2{font-size:29px;margin:52px 0 16px}p{margin:12px 0}
+button{font:800 18px/1.2 Manrope,sans-serif;border:0;border-radius:18px;background:var(--ac);color:#fff;min-height:58px;padding:14px 22px;width:100%;cursor:pointer}button:active{transform:scale(.985)}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<style>.sl{display:flex;gap:12px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 14px;scroll-snap-type:x proximity}.sl figure{margin:0;flex:0 0 124px;scroll-snap-align:center}.sl svg{display:block;width:100%;border-radius:14px;background:var(--card);box-shadow:0 6px 18px rgba(80,50,25,.13)}.sl figcaption{font-size:14px;line-height:1.3;margin-top:9px}</style>
+<h1>Промт для карточек Озона</h1>
+<p>Из обычных фото товара — пять слайдов с инфографикой. Впишите свой товар, скопируйте и отправьте.</p>
+<div class="sl" tabindex="0" aria-label="Пять слайдов карточки"></div>
+
+<h2>Впишите свой товар</h2>
+<style>label{display:block;font-weight:800;margin:18px 0 7px}textarea{display:block;width:100%;font:600 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:13px 15px;resize:vertical}textarea::placeholder{color:#8B7462;opacity:1}textarea:focus{border-color:var(--ac);outline:0}</style>
+<label for="a">Что это</label><textarea id="a" rows="2" placeholder="Например: термокружка, сталь, чёрная матовая"></textarea>
+<label for="b">Кто и зачем берёт</label><textarea id="b" rows="2" placeholder="Например: берут в дорогу и в подарок"></textarea>
+<label for="c">Размеры, комплект, выгоды</label><textarea id="c" rows="3" placeholder="Например: 450 мл, высота 18 см, в коробке кружка и щётка, не протекает"></textarea>
+
+<h2>Готовый промт</h2>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:20px;padding:20px 18px;margin:0 0 14px;font:600 15.5px/1.55 Manrope,sans-serif;box-shadow:0 6px 22px rgba(80,50,25,.1)}pre b{color:var(--ac);font-weight:800}.bar{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,var(--bg) 22%)}</style>
+<pre id="p"></pre><div class="bar"><button id="go" type="button">Скопировать промт</button></div>
+
+<h2>Как запустить</h2>
+<style>ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding:0 0 18px 54px}li:before{content:counter(n);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;text-align:center;line-height:38px}.note{background:var(--card);border-radius:18px;padding:16px 18px;margin:8px 0 0}</style>
+<ol><li>Откройте Claude с доступом к браузеру (расширение для Chrome) и войдите в свой ChatGPT в том же браузере.</li><li>Прикрепите фото товара или дайте ссылку на них.</li><li>Вставьте промт и отправьте. Claude сам откроет ChatGPT, проверит картинки и переделает неудачные.</li></ol>
+<p class="note"><b>Нет доступа к браузеру?</b> Вставьте промт сразу в ChatGPT вместе с фото, только уберите первую строку. Картинки тогда проверьте своими глазами.</p>
+
+<h2>Проверьте перед загрузкой</h2>
+<p>ИИ иногда меняет сам товар: дорисует деталь или уберёт нужную. Положите карточку рядом с настоящим фото и сверьте форму, цвет, размеры, комплект и каждую букву в надписях.</p>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const r=(x,y,w,h,f,q=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,A='#B9502F',I='#35241B',G='#E9DDC6',B='#CDB48F';
+const mug=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M38 14h10a9 9 0 0 1 0 26H38" fill="none" stroke="${B}" stroke-width="6"/>${r(0,0,42,58,I,8)}${r(-3,-6,48,10,A,5)}</g>`;
+const S=[['Главный',r(10,12,78,11,I)+r(10,28,50,9,A)+r(10,62,30,10,G,5)+r(10,79,30,10,G,5)+r(10,96,30,10,G,5)+mug(56,66,1)],
+['Выгода в жизни',r(0,0,124,165,G,0)+r(10,12,66,11,I)+`<circle cx="94" cy="50" r="16" fill="#fff"/>`+r(0,124,124,41,B,0)+mug(38,66,1.05)],
+['Решает проблему',r(10,12,86,11,I)+r(10,40,49,82,G,8)+r(65,40,49,82,G,8)+`<path d="M24 70l20 20m0-20l-20 20" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M78 81l8 9 16-20" fill="none" stroke="#3E7D55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+r(10,134,49,8,B)+r(65,134,49,8,B)],
+['Размеры',r(10,12,54,11,I)+mug(48,56,1.1)+`<path d="M30 48v74M24 48h12M24 122h12M48 138h46M48 132v12M94 132v12" stroke="${A}" stroke-width="3.5" stroke-linecap="round"/>`+r(6,78,16,9,A)+r(60,148,22,8,A)],
+['Комплект',r(10,12,74,11,I)+r(10,42,49,70,G,8)+r(65,42,49,70,G,8)+mug(24,58,.6)+r(86,54,7,44,I,3)+r(81,54,17,17,A,5)+r(16,124,37,8,B)+r(71,124,37,8,B)]];
+document.querySelector('.sl').innerHTML=S.map(([n,s])=>`<figure><svg viewBox="0 0 124 165" aria-hidden="true">${s}</svg><figcaption>${n}</figcaption></figure>`).join('');
+const P="Зайди в ChatGPT и сгенерируй там карточки для Озона по моим фото.\n\nТовар: {a}\nПокупатель: {b}\nФакты: {c}\n\nСделай 5 слайдов, каждый отдельной картинкой, вертикально 3:4, в одном стиле:\n1. Главный: товар крупно, название, 3 коротких выгоды\n2. Главная выгода в жизни: товар в деле\n3. Какую проблему решает\n4. Размеры цифрами\n5. Что в комплекте\n\nПравила:\n— товар точно как на фото: форма, цвет, швы, детали. Ничего не добавляй и не убирай\n— на слайде один заголовок до 5 слов и не больше 3 подписей\n— текст крупный, читается с телефона\n— пиши только факты из списка выше, ничего не придумывай\n— без чужих логотипов, цен и слов «лучший», «№1»\n\nПосле каждой картинки сравни её с моим фото и проверь:\n— товар не изменился, все детали на месте\n— в тексте нет ошибок и лишних букв\n— размеры и комплект совпадают с моими\n— заголовок не закрывает товар\n\nЕсли есть ошибка, напиши в ChatGPT, что именно исправить, и сгенерируй заново. До 3 попыток на слайд. Если не вышло, покажи мне и объясни, что не так.\n\nВ конце пришли все слайды и список: что переделано и что мне проверить вручную.";
+const V={a:'что это, материал, цвет',b:'кто и зачем берёт',c:'размеры, комплект, 2–4 выгоды'};
+function draw(){const p=$('p');p.textContent='';P.split(/(\{[abc]\})/).forEach(s=>{const k=/^\{([abc])\}$/.exec(s);if(k){const b=document.createElement('b');b.textContent=$(k[1]).value.trim()||'['+V[k[1]]+']';p.append(b)}else p.append(s)})}
+for(const k of 'abc'){try{$(k).value=localStorage.getItem('pk_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{draw();try{localStorage.setItem('pk_'+k,$(k).value)}catch(e){}})}
+draw();
+let tm;$('go').addEventListener('click',async()=>{const t=$('p').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();x.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){}x.remove()}
+if(!ok){const s=getSelection(),g=document.createRange();g.selectNodeContents($('p'));s.removeAllRanges();s.addRange(g)}
+const e='abc'.split('').some(k=>!$(k).value.trim());$('go').textContent=ok?(e?'Скопировано. Замените текст в [скобках]':'Скопировано ✓'):'Текст выделен, нажмите «Копировать»';clearTimeout(tm);tm=setTimeout(()=>$('go').textContent='Скопировать промт',3500)});
+}</script></body></html>
